@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/3.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -127,6 +128,6 @@ STATIC_URL = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# API Keys
-GRAPHHOPPER_API_KEY = ""
-OPENCAGE_API_KEY = ""
+# API keys, read from environment variables (never commit them)
+GRAPHHOPPER_API_KEY = os.environ.get("GRAPHHOPPER_API_KEY", "")
+OPENCAGE_API_KEY = os.environ.get("OPENCAGE_API_KEY", "")

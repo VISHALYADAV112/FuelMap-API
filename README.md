@@ -21,13 +21,19 @@ A Django-based API for calculating optimized routes across the USA with cost-eff
 
 To get started, set up the Django environment and load the fuel station data:
 
-1. Migrate the database:
+1. Set your own API keys (GraphHopper for routing, OpenCage for geocoding):
+   ```bash
+   export GRAPHHOPPER_API_KEY="your-key"
+   export OPENCAGE_API_KEY="your-key"
+   ```
+
+2. Migrate the database:
    ```bash
    python manage.py makemigrations
    python manage.py migrate
    ```
 
-2. Load initial fuel station data:
+3. Load initial fuel station data:
    ```bash
    python manage.py loaddata fuel_stations.json
    ```
@@ -178,7 +184,7 @@ A detailed, interactive documentation interface is available at `/docs/`. It inc
 - **Fuel efficiency** is in miles per gallon.
 - **Prices** are in USD.
 - **Coordinates** are in decimal degrees.
-- The API integrates with **OpenCage** for geocoding and **GraphHopper** for routing, requiring API keys in the project settings.
+- The API integrates with **OpenCage** for geocoding and **GraphHopper** for routing, requiring API keys set as environment variables.
 
 --- 
 
